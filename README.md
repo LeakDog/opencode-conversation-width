@@ -1,26 +1,39 @@
 # OpenCode Conversation Width
 
-[简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)
 
-Resize conversations in OpenCode Desktop by dragging either edge of the message column, as in DeepSeek Harness. The messages and composer resize together and stay centered.
+Drag either side of the message column to make an OpenCode Desktop conversation wider or narrower, like in DeepSeek Harness. Messages and the input box resize together and stay centered. Your preferred width is saved across conversations and windows.
 
-## Install
+## Quick start
 
-Tested with **OpenCode Desktop 2.4.3**. The plugin uses the [experimental GUI SDK](https://opencode.ai/docs/build/plugins/gui) and depends on the conversation layout in that version. Future Desktop releases may require an update.
+Tested on **OpenCode Desktop 2.4.3 for Windows**. Run this in a terminal:
 
 ```sh
-opencode plugin add github:LeakDog/opencode-conversation-width#main
+opencode plugin add "github:LeakDog/opencode-conversation-width#main"
 ```
 
-In OpenCode Desktop, go to **Settings → Extensions → Plugins** and check that `opencode-conversation-width` is enabled. Then open a conversation with messages.
+In OpenCode Desktop, open **Settings → Extensions → Plugins** and check that `opencode-conversation-width` is enabled. Then open a conversation and look for the short vertical handles in the left and right margins of the message column.
 
-### Install from a local directory
+## Controls
+
+| What you want to do | How |
+| --- | --- |
+| Resize and save | Drag either handle outward to widen or inward to narrow, then release. |
+| Cancel a drag | Press `Esc` before releasing. |
+| Restore OpenCode's width preset | Double-click either handle, or focus it and press `Enter`. |
+| Resize with the keyboard | Press `Tab` to focus a handle, then use `←` / `→`. Press `Home` for the narrowest width or `End` for the widest. |
+
+The handles hide when the window or conversation pane gets too narrow. Your saved width comes back when there's enough room.
+
+## Install from a local directory
+
+Use this method if the CLI reports `git dep preparation failed`, or if you prefer to load a local checkout. No build is needed: the repository already includes `dist/gui-experimental.cjs`.
 
 ```sh
 git clone https://github.com/LeakDog/opencode-conversation-width.git
 ```
 
-Add the clone's absolute path to the `plugins` array in your global `~/.config/opencode/opencode.json(c)`, keeping any existing entries:
+Add the clone's absolute path to the `plugins` array in your global `~/.config/opencode/opencode.json(c)`. Replace the example path with yours and keep any existing entries:
 
 ```jsonc
 {
@@ -29,13 +42,11 @@ Add the clone's absolute path to the `plugins` array in your global `~/.config/o
 }
 ```
 
-The repository includes `dist/gui-experimental.cjs`, so no build is needed. Use this installation method if the CLI reports `git dep preparation failed`.
+## Troubleshooting
 
-## Use
-
-- Drag either handle outward to widen the conversation or inward to narrow it. Release to save the width across sessions and windows, or press `Esc` during the drag to cancel.
-- Double-click either handle to restore OpenCode's current width preset. With a handle focused via `Tab`, use the arrow keys to adjust, `Home` or `End` to move to the minimum or maximum, and `Enter` to reset.
-- The handles hide when the window or conversation pane is too narrow. Your saved width is kept for when there is room again.
+- **The plugin is missing or failed to load:** Select OpenCode Desktop's own server, then check **Settings → Extensions → Plugins**. If the plugin shows a load error, use **Reload** there.
+- **The plugin is enabled, but there are no handles:** Make the window wider or close the side panel to give the conversation more room.
+- **After a Desktop upgrade:** The plugin uses OpenCode's [experimental GUI SDK](https://opencode.ai/docs/build/plugins/gui) and depends on the conversation layout. A newer Desktop version may need a plugin update.
 
 ## Build from source
 
@@ -47,4 +58,4 @@ npm run typecheck
 npm run build:gui
 ```
 
-Keep the script named `build:gui`: a script named `build` makes npm try to build from source during Git installation, even when the bundle is already committed.
+Keep the script named `build:gui`: naming it `build` makes npm run Git dependency preparation even though the bundle is already in the repository.

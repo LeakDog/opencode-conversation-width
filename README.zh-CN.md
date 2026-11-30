@@ -1,26 +1,39 @@
 # OpenCode 对话宽度调节
 
-[English](README.md)
+[English](README.md) · **简体中文**
 
-像 DeepSeek Harness 一样，拖动 OpenCode Desktop 消息栏任一侧的手柄，即可调整对话宽度。消息和输入框会同步缩放并保持居中。
+像在 DeepSeek Harness 里一样，拖动 OpenCode Desktop 消息栏的任一侧，就能把对话拉宽或收窄。消息和输入框会同步调整宽度并保持居中，切换会话或重开窗口后仍会使用你保存的宽度。
 
-## 安装
+## 快速开始
 
-已在 **OpenCode Desktop 2.4.3** 上验证。插件使用 [实验性 GUI SDK](https://opencode.ai/docs/build/plugins/gui)，并依赖该版本的会话布局；后续桌面版本可能需要重新适配。
+已在 Windows 上的 **OpenCode Desktop 2.4.3** 验证。在终端执行：
 
 ```sh
-opencode plugin add github:LeakDog/opencode-conversation-width#main
+opencode plugin add "github:LeakDog/opencode-conversation-width#main"
 ```
 
-在 OpenCode Desktop 的 **设置 → 扩展 → 插件** 中确认 `opencode-conversation-width` 已启用，然后打开一个有消息的对话。
+在 OpenCode Desktop 的 **设置 → 扩展 → 插件** 中确认 `opencode-conversation-width` 已启用。打开一个对话，在消息栏左右两侧的留白中找到可拖动的竖线。
 
-### 从本地目录安装
+## 操作方式
+
+| 目的 | 操作 |
+| --- | --- |
+| 调整并保存宽度 | 拖动任一侧手柄，向外拉宽、向内收窄，松手保存。 |
+| 取消本次拖动 | 松手前按 `Esc`。 |
+| 恢复 OpenCode 的宽度预设 | 双击任一侧手柄，或聚焦手柄后按 `Enter`。 |
+| 用键盘调整宽度 | 按 `Tab` 聚焦手柄，再按 `←` / `→` 调整；按 `Home` 调到最窄，按 `End` 调到最宽。 |
+
+窗口或对话栏太窄时，手柄会隐藏。空间足够后，会恢复先前保存的宽度。
+
+## 从本地目录安装
+
+如果命令行提示 `git dep preparation failed`，或你想直接加载本地副本，可以用这种方式。仓库已包含可直接加载的 `dist/gui-experimental.cjs`，无需构建。
 
 ```sh
 git clone https://github.com/LeakDog/opencode-conversation-width.git
 ```
 
-将克隆目录的绝对路径追加到全局 `~/.config/opencode/opencode.json(c)` 的 `plugins` 数组，保留已有条目：
+将克隆目录的绝对路径追加到全局 `~/.config/opencode/opencode.json(c)` 的 `plugins` 数组。把示例路径换成你的实际路径，并保留已有条目：
 
 ```jsonc
 {
@@ -29,13 +42,11 @@ git clone https://github.com/LeakDog/opencode-conversation-width.git
 }
 ```
 
-仓库已包含 `dist/gui-experimental.cjs`，可直接加载。如果命令行安装提示 `git dep preparation failed`，可改用这种方式。
+## 常见问题
 
-## 使用
-
-- 向外拖加宽，向内拖缩窄。松手后保存宽度，切换会话或重开窗口时继续使用；拖动中按 `Esc` 放弃本次调整。
-- 双击任一侧手柄，恢复 OpenCode 当前的宽度预设。也可以用 `Tab` 聚焦手柄，再用方向键调整，按 `Home` 或 `End` 调到最窄或最宽，或按 `Enter` 恢复预设。
-- 窗口或对话栏太窄时会隐藏手柄，空间恢复后重新显示。窗口变窄不会覆盖已保存的宽度。
+- **找不到插件，或插件加载失败：** 切换到 OpenCode Desktop 自带的服务器，再检查 **设置 → 扩展 → 插件**。如果显示加载错误，可在那里选择 **重新加载**。
+- **插件已启用，但看不到手柄：** 拉宽窗口，或关闭对话旁的面板，给消息栏腾出空间。
+- **升级客户端后：** 插件使用 OpenCode 的[实验性 GUI SDK](https://opencode.ai/docs/build/plugins/gui)，并依赖会话布局。新版本的客户端可能需要更新插件。
 
 ## 从源码构建
 
@@ -47,4 +58,4 @@ npm run typecheck
 npm run build:gui
 ```
 
-请保留 `build:gui` 这个脚本名：即使仓库已提交构建产物，名为 `build` 的脚本也会让 npm 在通过 Git 安装时尝试从源码构建。
+请保留 `build:gui` 这个脚本名：即使仓库已有构建产物，名为 `build` 的脚本也会让 npm 在通过 Git 安装时进入依赖准备流程。

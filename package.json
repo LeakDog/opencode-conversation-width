@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Drag the edges of the conversation to resize messages in OpenCode Desktop.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     "./gui-experimental": "./dist/gui-experimental.cjs"
