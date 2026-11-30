@@ -27,6 +27,8 @@ git clone https://github.com/LeakDog/opencode-conversation-width.git
 
 保存后，在 OpenCode Desktop 的 **Settings → Extensions → Plugins** 确认 `opencode-conversation-width` 已启用，再打开一个有消息的对话。插件目录已包含可直接加载的 `dist/gui-experimental.cjs`。
 
+如果使用 `opencode plugin add github:LeakDog/opencode-conversation-width` 遇到 `git dep preparation failed`，可用上面的克隆后配置本地目录方式。私有仓库需要 GitHub 访问权限。
+
 适配目标为 OpenCode Desktop **2.4.3**。插件使用 [实验性 GUI SDK](https://opencode.ai/docs/build/plugins/gui)，并依赖该版本的会话布局；OpenCode 更新后可能需要重新适配。
 
 ## 从源码构建
@@ -36,5 +38,7 @@ git clone https://github.com/LeakDog/opencode-conversation-width.git
 ```powershell
 npm ci
 npm run typecheck
-npm run build
+npm run build:gui
 ```
+
+仓库已提交 GUI 构建产物。保留 `build:gui` 这个脚本名，以免 npm 把 Git 安装误判为需要从源码构建。

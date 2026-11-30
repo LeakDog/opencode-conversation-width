@@ -9,7 +9,7 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "vite build",
+    "build:gui": "vite build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
