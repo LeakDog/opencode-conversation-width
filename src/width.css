@@ -47,3 +47,37 @@
 .oc-conversation-width-controls > [data-edge]:is(:hover, :focus-visible, [data-dragging])::after {
   opacity: 1;
 }
+
+.oc-side-width-toggle {
+  display: inline-flex;
+  flex: none;
+}
+
+.oc-side-width-divider {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  [data-pane-row][data-oc-side-width-linked] > [data-slot="session-chat-panel"] {
+    width: max(400px, calc(100% - 8px - var(--oc-linked-side-width))) !important;
+  }
+
+  [data-pane-row][data-oc-side-width-linked] > [data-slot="session-side-panel-presence"] #review-panel > [data-slot="session-review-content"] {
+    width: 100% !important;
+  }
+
+  [data-pane-row][data-oc-side-width-linked] > [data-slot="session-chat-panel"] > div > [data-component="resize-handle"][data-direction="horizontal"] {
+    display: none;
+  }
+
+  [data-pane-row][data-oc-side-width-linked] > [data-slot="session-chat-panel"] > .oc-side-width-divider {
+    display: block;
+    inset-inline-end: -4px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .oc-side-width-divider:focus-visible::after {
+    opacity: 1;
+  }
+}

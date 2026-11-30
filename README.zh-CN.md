@@ -25,6 +25,12 @@ opencode plugin add "github:LeakDog/opencode-conversation-width#main"
 
 窗口或对话栏太窄时，手柄会隐藏。空间足够后，会恢复先前保存的宽度。
 
+## 右侧栏宽度
+
+拖动右侧栏分隔线，可调整所有已联动会话的共享宽度。右侧栏标签页旁的锁按钮只锁定或解锁当前会话。解锁后，当前会话使用 OpenCode 原生的宽度控制。
+
+在 **设置 → 通用 → 右侧栏宽度** 可以更改未单独设置的会话是否默认联动，初始为开启。共享宽度和各会话的选择会分别保存。
+
 ## 从本地目录安装
 
 如果命令行提示 `git dep preparation failed`，或你想直接加载本地副本，可以用这种方式。仓库已包含可直接加载的 `dist/gui-experimental.cjs`，无需构建。

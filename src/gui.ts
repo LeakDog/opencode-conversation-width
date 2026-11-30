@@ -1,6 +1,7 @@
 import { Plugin, Store, Style } from "@opencode/plugin/gui"
 import { Schema } from "effect"
 import { createEffect } from "solid-js"
+import { addSideWidth, sideWidthCopy, sideWidthStore, unlockedIcon } from "./side-width"
 import css from "./width.css?inline"
 
 const CHAT_PANEL = '[data-slot="session-chat-panel"]'
@@ -194,15 +195,18 @@ function mountHandles(panel: HTMLElement, timeline: HTMLElement, viewport: HTMLE
 
 export default Plugin.define({
   i18n: {
-    en: { left: "Resize conversation from the left", right: "Resize conversation from the right" },
-    zh: { left: "从左侧拖动调整对话宽度", right: "从右侧拖动调整对话宽度" },
-    zht: { left: "從左側拖曳調整對話寬度", right: "從右側拖曳調整對話寬度" },
+    en: { ...sideWidthCopy.en, left: "Resize conversation from the left", right: "Resize conversation from the right" },
+    zh: { ...sideWidthCopy.zh, left: "从左侧拖动调整对话宽度", right: "从右侧拖动调整对话宽度" },
+    zht: { ...sideWidthCopy.zht, left: "從左側拖曳調整對話寬度", right: "從右側拖曳調整對話寬度" },
   },
+  icons: { unlocked: unlockedIcon },
   stores: {
     preferences: Store.global(Schema.Struct({ width: Schema.NullOr(Schema.Finite) }), { width: null }),
+    sideWidth: sideWidthStore,
   },
   setup(ctx) {
     ctx.add(Style, css)
+    addSideWidth(ctx, ctx.stores.sideWidth, ctx.icons.unlocked)
     const preference: Preference = {
       read: () => ctx.stores.preferences.value.width,
       write: (width) => ctx.stores.preferences.set({ width }),

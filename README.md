@@ -25,6 +25,12 @@ In OpenCode Desktop, open **Settings → Extensions → Plugins** and check that
 
 The handles hide when the window or conversation pane gets too narrow. Your saved width comes back when there's enough room.
 
+## Right sidebar width
+
+Drag the divider next to the right sidebar to set a shared width for all linked conversations. The lock icon in the right sidebar's tab strip links or unlinks only the current conversation. Unlinked conversations use OpenCode's own width controls.
+
+**Settings → General → Right sidebar width** controls whether conversations without their own choice are linked by default. This is on initially. The shared width and each conversation's choice are saved separately.
+
 ## Install from a local directory
 
 Use this method if the CLI reports `git dep preparation failed`, or if you prefer to load a local checkout. No build is needed: the repository already includes `dist/gui-experimental.cjs`.
