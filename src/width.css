@@ -1,0 +1,49 @@
+[data-slot="session-chat-panel"][data-oc-conversation-width-custom] {
+  --container-session: var(--oc-conversation-width);
+}
+
+.oc-conversation-width-controls {
+  position: absolute;
+  inset: var(--session-header-height, 48px) 0 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.oc-conversation-width-controls > [data-edge] {
+  position: absolute;
+  inset-block: 0;
+  width: 14px;
+  cursor: col-resize;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.oc-conversation-width-controls > [data-edge="left"] {
+  right: min(calc(50% + var(--oc-conversation-width) / 2 + 12px), calc(100% - 18px));
+}
+
+.oc-conversation-width-controls > [data-edge="right"] {
+  left: min(calc(50% + var(--oc-conversation-width) / 2 + 12px), calc(100% - 18px));
+}
+
+.oc-conversation-width-controls[data-tight] > [data-edge]:not([data-dragging]) {
+  inset-block: calc(50% - 24px);
+}
+
+.oc-conversation-width-controls > [data-edge]::after {
+  content: "";
+  position: absolute;
+  top: clamp(24px, var(--oc-width-pointer-y, 50%), 100% - 24px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 48px;
+  transform: translateY(-50%);
+  background: linear-gradient(transparent, var(--v2-text-text-muted, currentColor), transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.oc-conversation-width-controls > [data-edge]:is(:hover, :focus-visible, [data-dragging])::after {
+  opacity: 1;
+}
