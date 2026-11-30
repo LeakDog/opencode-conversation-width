@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Drag either side of the message column to make an OpenCode Desktop conversation wider or narrower, like in DeepSeek Harness. Messages and the input box resize together and stay centered. Your preferred width is saved across conversations and windows.
+Drag either side of the message column to make an OpenCode Desktop conversation wider or narrower. Messages and the input box resize together and stay centered. Your preferred width is saved across conversations and windows.
 
 ## Quick start
 
